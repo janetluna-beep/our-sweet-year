@@ -7,10 +7,17 @@ January 1, 2028. Data lives in your Google account.
 
 Do this on a computer.
 
-First, turn on the website: in this repository go to **Settings → Pages**,
-choose **Deploy from a branch**, then `main` and `/ (root)`, and **Save**.
-Your address is <https://janetluna-beep.github.io/our-sweet-year/> (use it as
-`SITE_URL` below).
+First, put the website on Vercel:
+
+1. Sign in at <https://vercel.com> with GitHub.
+2. **Add New → Project**, then import `our-sweet-year`. If it isn't listed, use
+   the option to adjust GitHub app permissions and allow this repository.
+3. Set **Framework Preset** to **Other**, leave the build settings empty and
+   click **Deploy**.
+4. Copy the project's production domain (ends in `.vercel.app`). This is your
+   `SITE_URL` below.
+
+Vercel redeploys automatically whenever you commit to `main`.
 
 1. Open <https://script.google.com>, click **New project**, and replace the
    contents of `Code.gs` with [`apps-script/Code.gs`](apps-script/Code.gs).
@@ -35,7 +42,7 @@ Your address is <https://janetluna-beep.github.io/our-sweet-year/> (use it as
 6. **Deploy → New deployment → Web app**. Set *Execute as* **Me** and
    *Who has access* **Anyone**. Copy the URL ending in `/exec`.
 7. On GitHub, edit `config.js`, paste that URL between the quotes and commit.
-   The site updates within a few minutes.
+   Vercel updates the site automatically.
 
 Open the site, enter the passcode, then use your phone's **Add to Home Screen**.
 
