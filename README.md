@@ -7,6 +7,11 @@ January 1, 2028. Data lives in your Google account.
 
 Do this on a computer.
 
+First, turn on the website: in this repository go to **Settings → Pages**,
+choose **Deploy from a branch**, then `main` and `/ (root)`, and **Save**.
+Your address is <https://janetluna-beep.github.io/our-sweet-year/> (use it as
+`SITE_URL` below).
+
 1. Open <https://script.google.com>, click **New project**, and replace the
    contents of `Code.gs` with [`apps-script/Code.gs`](apps-script/Code.gs).
 2. **Time zone:** in **Project Settings** (⚙️), tick *Show "appsscript.json"
