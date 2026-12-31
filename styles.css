@@ -22,10 +22,49 @@ body {
 }
 
 #app, .gate { max-width: 640px; margin: 0 auto; }
-h1 { margin: 8px 0; font-size: clamp(2rem, 9vw, 3.2rem); color: var(--deep); text-shadow: 3px 3px 0 #fff; }
+h1 {
+  margin: 8px 0;
+  font: 400 clamp(2.4rem, 11vw, 4rem)/1.35 Pacifico, "Brush Script MT", cursive;
+  color: var(--deep);
+  text-wrap: balance;
+  text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 0 6px 0 #ff9dbb;
+}
+header h1::before { content: "🍓 🎀 🍓"; display: block; font-size: 1.5rem; line-height: 1.6; text-shadow: none; }
+
+/* couple's names on a ribbon */
+#names {
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px auto;
+  padding: 8px 32px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--deep);
+  overflow-wrap: anywhere;
+  background: #ffc2d4;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+}
+
+/* love letter on lined paper, with tape and a heart seal */
+.note {
+  position: relative;
+  max-width: 440px;
+  margin: 30px auto 40px;
+  padding: 28px 24px 34px;
+  font: 600 1.55rem/2rem "Dancing Script", "Segoe Script", cursive;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #ffcfdd 0 2rem) content-box, #fffdf9;
+  border: 2px solid #ffc2d4;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px #a82a5b26;
+  transform: rotate(-1deg);
+}
+.note::before { content: ""; position: absolute; top: -13px; left: 50%; width: 96px; height: 26px; background: #ff9dbbb3; transform: translateX(-50%) rotate(-3deg); }
+.note::after { content: "💌"; position: absolute; bottom: -24px; left: 50%; display: grid; place-items: center; width: 48px; height: 48px; font-size: 1.4rem; background: #fff; border: 3px solid #ff9dbb; border-radius: 50%; transform: translateX(-50%); }
+#names:empty, .note:empty { display: none; }
 h2 { margin: 24px 0 8px; font-size: 1.4rem; color: var(--deep); text-wrap: balance; }
 .sub { margin: 4px 0 12px; opacity: .8; }
-.note { white-space: pre-line; }
 .msg { min-height: 1.2em; margin: 8px 0; color: #b3123f; }
 
 .card {
@@ -37,6 +76,7 @@ h2 { margin: 24px 0 8px; font-size: 1.4rem; color: var(--deep); text-wrap: balan
   box-shadow: 0 10px 30px #e9557f26;
 }
 .gate { margin-top: 6vh; padding-top: 24px; max-width: 420px; }
+.gate h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
 .gate .bunny { width: 150px; height: 162px; animation: bob 3s ease-in-out infinite; }
 
 label { display: block; margin: 10px 0 6px; font-weight: 500; }
