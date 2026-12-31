@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffd9e6">
+  <title>Our Sweet Year 🍓</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🍓</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="berry" viewBox="0 0 40 44">
+      <path d="M20 43C10 39 2 27 3 18c1-8 9-9 17-6 8-3 16-2 17 6 1 9-7 21-17 25z" fill="#ff5c7a"/>
+      <path d="M20 13l-10-2 6-4-2-6 6 4 6-4-2 6 6 4z" fill="#6cc58a"/>
+      <g fill="#ffe9a8"><circle cx="12" cy="21" r="1.4"/><circle cx="22" cy="20" r="1.4"/><circle cx="30" cy="22" r="1.4"/><circle cx="17" cy="29" r="1.4"/><circle cx="26" cy="30" r="1.4"/><circle cx="21" cy="37" r="1.4"/></g>
+    </symbol>
+    <symbol id="bunny" viewBox="0 0 120 130">
+      <g fill="#fff" stroke="#c9668a" stroke-width="3" stroke-linejoin="round">
+        <path d="M41 58C24 38 22 6 36 5s21 28 19 50z"/>
+        <path d="M67 55C66 28 78 3 90 7s5 36-13 53z"/>
+        <ellipse cx="60" cy="112" rx="28" ry="16"/>
+        <ellipse cx="60" cy="78" rx="40" ry="32"/>
+      </g>
+      <path d="M41 46C32 33 30 16 37 15s12 16 11 31zM73 45c1-16 8-30 13-29s2 19-9 31z" fill="#ffc2d4"/>
+      <g fill="#5b2b3d"><ellipse cx="46" cy="76" rx="4" ry="5.5"/><ellipse cx="74" cy="76" rx="4" ry="5.5"/></g>
+      <g fill="#fff"><circle cx="47.5" cy="74" r="1.6"/><circle cx="75.5" cy="74" r="1.6"/></g>
+      <g fill="#ff9dba" opacity=".75"><ellipse cx="34" cy="87" rx="8" ry="5"/><ellipse cx="86" cy="87" rx="8" ry="5"/></g>
+      <path d="M55 85q5 6 5 0q0 6 5 0" fill="none" stroke="#5b2b3d" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M84 50l-14-9v19zM84 50l14-9v19z" fill="#ff7fa8"/><circle cx="84" cy="50" r="5" fill="#e9557f"/>
+      <use href="#berry" x="47" y="96" width="26" height="29"/>
+    </symbol>
+  </svg>
+
+  <main id="gate" class="card gate">
+    <svg class="bunny" aria-hidden="true"><use href="#bunny"/></svg>
+    <h1>Our Sweet Year</h1>
+    <p>A little cake, just for us 💗</p>
+    <form id="gate-form">
+      <label for="code">Our secret passcode</label>
+      <input id="code" type="password" autocomplete="current-password" required>
+      <button type="submit">Open 🍓</button>
+    </form>
+    <p id="gate-msg" class="msg" role="alert"></p>
+  </main>
+
+  <div id="app" hidden>
+    <header>
+      <h1>Our Sweet Year</h1>
+      <p id="names"></p>
+      <p id="note" class="note"></p>
+    </header>
+
+    <section aria-labelledby="cake-title">
+      <h2 id="cake-title">Our accomplishment cake 🎂</h2>
+      <p id="count" class="sub"></p>
+      <div class="cake">
+        <div class="cake-top" aria-hidden="true">
+          <svg class="berry"><use href="#berry"/></svg>
+          <svg class="bunny"><use href="#bunny"/></svg>
+          <span class="candle"></span>
+          <svg class="berry"><use href="#berry"/></svg>
+        </div>
+        <div id="tiers"></div>
+        <div class="plate" aria-hidden="true"></div>
+      </div>
+      <button id="add">＋ Add a sweet memory</button>
+    </section>
+
+    <section class="card" aria-labelledby="goal-title">
+      <h2 id="goal-title">Our one goal for 2027 ✨</h2>
+      <blockquote id="goal-view" hidden></blockquote>
+      <form id="goal-form">
+        <label for="goal-text">What do we want to do together?</label>
+        <textarea id="goal-text" maxlength="500" rows="3" required></textarea>
+        <button type="submit">Seal it with a kiss 💋</button>
+      </form>
+      <button id="goal-edit" class="soft" hidden>Change our goal</button>
+      <p id="goal-hint" class="sub"></p>
+    </section>
+
+    <footer><button id="lock" class="soft">Lock 🔒</button></footer>
+  </div>
+
+  <dialog id="editor">
+    <form id="editor-form">
+      <h2 id="editor-title">New memory 🍓</h2>
+      <label class="picker">
+        <img id="preview" alt="Chosen picture" hidden>
+        <span id="picker-text">📷 Tap to choose a picture</span>
+        <input id="photo" type="file" accept="image/*">
+      </label>
+      <label for="title">Title</label>
+      <input id="title" maxlength="60" required placeholder="We did it!">
+      <p id="editor-msg" class="msg" role="alert"></p>
+      <div class="row">
+        <button type="button" class="soft" data-close>Cancel</button>
+        <button type="submit" id="save">Put it on the cake</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="viewer">
+    <img id="view-img" alt="">
+    <h2 id="view-title"></h2>
+    <p id="view-date" class="sub"></p>
+    <p id="view-msg" class="msg" role="alert"></p>
+    <div class="row">
+      <button class="soft" id="remove">Delete</button>
+      <button class="soft" id="edit">Edit</button>
+      <button data-close autofocus>Close</button>
+    </div>
+  </dialog>
+
+  <p id="toast" role="status"></p>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
